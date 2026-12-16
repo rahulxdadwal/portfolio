@@ -33,7 +33,8 @@
   border-radius: 50%;
   background: #6169ff;
 }
-.portrait h1 {
+.portrait .profile-name {
+  color: var(--ink);
   margin: 1.7vw 0 2vw;
   font-size: clamp(52px, 7vw, 126px);
 }
@@ -272,7 +273,7 @@
     width: min(74vw, 340px);
     margin: 5vw auto 0;
   }
-  .portrait h1 {
+  .portrait .profile-name {
     font-size: 13vw;
     margin: 6vw 0;
   }
@@ -321,4 +322,25 @@
 }
 .overview .career article:first-of-type {
   padding-top: 0;
+}
+
+.home .profile {
+  padding-bottom: 0;
+}
+.portrait .profile-name {
+  color: var(--ink);
+  line-height: 1.02;
+  letter-spacing: -.057em;
+}
+.home .portrait .lead span {
+  transition: opacity .18s;
+}
+.home footer:before {
+  background: white;
+}
+.home #work {
+  border-top: 1px solid #ddd;
+}
+@media (prefers-reduced-motion:reduce) {
+  .home .portrait .lead span { opacity:1 !important; }
 }

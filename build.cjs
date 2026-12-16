@@ -421,12 +421,15 @@ const experience = `<section class="career">
 <article><div><h3>Thapar Institute</h3><p>Research Intern · Experiential Learning Centre</p><p class="detail">Gas detection using data from multiple sensors on a drone.</p></div><small>Jun – Jul 2026</small></article>
 </section>`;
 const resume = '<a class="resume" href="Rahul-Dadwal-Resume.pdf" download>Download résumé</a>';
-const about = `<div class="dark"><section id="about"><div class="inner overview">
-<div class="summary"><h2 class="eyebrow">About me</h2><p>Research in<br><em>efficient AI.</em></p>
-<div>At Samsung PRISM, I study how compact models can detect unusual network activity while using less memory and processing time.</div>
-<div>Outside research, I led a campus drive at Thapar that raised ₹40,000 for Punjab flood relief.</div>
-<div class="actions"><a class="resume" href="about.html">Full profile</a>${resume}</div></div>
-${experience}</div></section></div>`;
+function portrait(home) {
+  const heading = home ? 'h2' : 'h1';
+  return `<div class="portrait"><div><p class="eyebrow">About me</p><${heading} class="profile-name">Rahul Dadwal</${heading}>
+<p class="lead">I’m a computer science student at Thapar Institute, a research intern with Samsung PRISM and an incoming intern at Optum.</p>
+<div class="actions">${resume}<a class="resume" href="${home ? 'about.html' : 'contact.html'}">${home ? 'Full profile' : 'Get in touch'}</a></div></div>
+<canvas id="knot" aria-hidden="true"></canvas></div>
+`;
+}
+const about = `<section class="subpage inner profile" id="profile">${portrait(true)}${experience}</section>`;
 function page(file, title, content, mode = 'sub') {
   const home = mode === 'home',
     contact = mode === 'contact';
@@ -517,15 +520,15 @@ const rails = [
 page(
   'index.html',
   'Home',
-  part('<section class="intro', '<div id="projects">') +
+  about +
+    part('<section id="work"', '<div id="projects">') +
     '<div id="projects">' +
     projects.slice(0, 7).map(row).join('') +
     '</div><a class="more resume" href="work.html">All 14 projects</a>' +
     archive +
     '<div class="gallery">' +
     rails +
-    '</div></section>' +
-    about,
+    '</div></section>',
   'home',
 );
 page(
@@ -648,11 +651,7 @@ page(
   'about.html',
   'About',
   `<section class="subpage inner profile">
-<div class="portrait"><div><p class="eyebrow">About me</p><h1>Rahul Dadwal</h1>
-<p class="lead">I’m a computer science student at Thapar Institute, a research intern with Samsung PRISM and an incoming intern at Optum.</p>
-<div class="actions">${resume}<a class="resume" href="contact.html">Get in touch</a></div></div>
-<canvas id="knot" aria-hidden="true"></canvas></div>
-${experience}${profile}</section>`,
+${portrait(false)}${experience}${profile}</section>`,
 );
 page(
   'contact.html',

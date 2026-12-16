@@ -147,13 +147,13 @@ if ($('form')) {
       encodeURIComponent(f.message + '\n\n' + f.person + '\n' + f.email);
   };
 }
-const intro = $('.intro p');
+const intro = $('.home .portrait .lead');
 if (intro)
   intro.innerHTML = intro.textContent
     .split(' ')
     .map((w) => '<span>' + w + '</span>')
     .join(' ');
-const words = all('.intro p span');
+const words = all('.home .portrait .lead span');
 const observer = new IntersectionObserver(
   (entries) =>
     entries.forEach((entry) => {
@@ -164,7 +164,7 @@ const observer = new IntersectionObserver(
     }),
   { rootMargin: '0px 0px 2% 0px' },
 );
-all('article,.bio,.statement,.steps,.profile h2,.case h2,.case .enlarge,.intro>div').forEach(
+all('article,.bio,.statement,.steps,.profile section h2,.case h2,.case .enlarge').forEach(
   (el) => {
     el.classList.add('reveal');
     observer.observe(el);
