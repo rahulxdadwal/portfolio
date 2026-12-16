@@ -38,12 +38,12 @@ function sculpture(canvas){
  float rim=pow(1.-max(n.z,0.),3.);
  float a=dot(r,normalize(vec3(-.46,.85,-.32)));
  float b=dot(r,normalize(vec3(.75,.45,-.51)));
- vec3 col=vec3(.039,.045,.068)+vec3(.085,.115,.44)*smoothstep(.05,-.97,n.y-.25*p.x);
+ vec3 col=vec3(.039,.045,.068)+vec3(.085,.115,.44)*(1.-smoothstep(-.97,.05,n.y-.25*p.x));
  col+=vec3(.33,.34,.36)*smoothstep(.35,1.,r.y)*smoothstep(-.2,.55,n.y);
  col+=vec3(.23,.23,.245)*pow(max(a,0.),13.);
  col+=vec3(.69,.68,.69)*exp(-abs(a-.89)*36.)*smoothstep(-.25,.8,n.y);
  col+=vec3(.51,.52,.61)*exp(-abs(b-.925)*47.);
- col+=vec3(.18,.2,.54)*exp(-abs(r.y+.73)*6.)*smoothstep(.2,-.8,n.y);
+ col+=vec3(.18,.2,.54)*exp(-abs(r.y+.73)*6.)*(1.-smoothstep(-.8,.2,n.y));
  col+=vec3(.58,.64,1.)*rim;
  col+=vec3(.33,.35,.67)*smoothstep(.973,1.,abs(r.x))*smoothstep(-.8,.2,r.y);
  gl_FragColor=vec4(col,1.);}`)

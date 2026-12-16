@@ -54,7 +54,7 @@ const projects=work.map(([name,repo,desc,...more],i)=>{
  const [slug,focus,group,stack,flow,problem,build]=specs[i]
  const links=repo?[['GitHub',base+repo]]:[['Résumé','Rahul-Dadwal-Resume.pdf']]
  for(let j=0;j<more.length;j+=2)links.push(more.slice(j,j+2))
- if(i===0)links.push(['Report source',base+repo+'/blob/master/project-report-final/main.tex'],['Test cases',base+repo+'/blob/master/docs/Test_Case.pdf'])
+ if(i===0)links.push(['Report source',base+repo+'/blob/master/project-report-final/main.tex'],['Test cases',base+repo+'/blob/master/Test_Case.xlsx'])
  if(i===1)links.push(['API documentation',more[1]+'/docs'])
  if(i===10)links.push(['FinAgent 2.0','finagent-2.html'])
  const tint=colors[i%colors.length]

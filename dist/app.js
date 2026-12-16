@@ -37,16 +37,26 @@ rows.forEach((row,i)=>{
 window.addEventListener('blur',hide)
 document.addEventListener('pointermove',e=>{if(active&&!e.target.closest('.project'))hide()})
 const stage=$('#projects')
-all('.filters button').forEach(button=>button.onclick=()=>{
- hide()
- if(button.classList.contains('layout')){
- const grid=stage.classList.toggle('grid');button.textContent=grid?'List view':'Grid view';button.setAttribute('aria-pressed',grid)
- }else{
- all('.filters button:not(.layout)').forEach(b=>b.setAttribute('aria-pressed',b===button))
- rows.forEach(r=>r.hidden=button.textContent!=='All'&&r.dataset.group!==button.textContent)
+const filters=all('.filters button:not(.layout)'),layout=$('.layout')
+if(layout){
+ function applyView(group,grid){
+  hide()
+  stage.classList.toggle('grid',grid)
+  layout.textContent=grid?'List view':'Grid view'
+  layout.setAttribute('aria-pressed',grid)
+  filters.forEach(b=>b.setAttribute('aria-pressed',b.textContent===group))
+  rows.forEach(row=>row.hidden=group!=='All'&&row.dataset.group!==group)
  }
- if(!reduced.matches)rows.filter(r=>!r.hidden).forEach((row,i)=>row.animate([{opacity:0,translate:'0 20px'},{opacity:1,translate:'0 0'}],{duration:350,delay:i*25,fill:'backwards'}))
-})
+ const saved=history.state?.portfolio
+ if(saved&&filters.some(b=>b.textContent===saved.group))applyView(saved.group,saved.grid)
+ for(const button of [...filters,layout])button.onclick=()=>{
+  const group=button===layout?filters.find(b=>b.getAttribute('aria-pressed')==='true').textContent:button.textContent
+  const grid=stage.classList.contains('grid')!==(button===layout)
+  applyView(group,grid)
+  history.replaceState({...history.state,portfolio:{group,grid}},'')
+  if(!reduced.matches)rows.filter(r=>!r.hidden).forEach((row,i)=>row.animate([{opacity:0,translate:'0 20px'},{opacity:1,translate:'0 0'}],{duration:350,delay:i*25,fill:'backwards'}))
+ }
+}
 const zoom=$('#zoom')
 all('.enlarge').forEach(btn=>btn.onclick=()=>{const img=btn.firstElementChild;zoom.querySelector('img')?.remove();zoom.append(img.cloneNode());zoom.showModal()})
 zoom.onclick=()=>zoom.close()
@@ -70,7 +80,8 @@ let last=0,scheduled=false
 function render(){
  scheduled=false
  const y=Math.max(0,scrollY),h=innerHeight
- toggle.classList.toggle('show',y>h*.48)
+ toggle.disabled=y<=h*.48
+ toggle.classList.toggle('show',!toggle.disabled)
  if(active&&last!==y){
  const next=document.elementFromPoint(px,py)?.closest('.project')
  if(!next)hide()
@@ -105,6 +116,18 @@ function render(){
 }
 function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(render)}}
 ;['scroll','resize','load','pageshow'].forEach(event=>window.addEventListener(event,queue,{passive:true}))
+reduced.addEventListener('change',()=>{
+ if(reduced.matches){
+  hide()
+  all('.circle,nav a,.sculpture,header h1,.strip').forEach(el=>el.style.removeProperty('translate'))
+  art?.style.removeProperty('rotate')
+  words.forEach(w=>w.style.removeProperty('opacity'))
+  showcase?.querySelector('img').style.removeProperty('transform')
+  footer?.style.removeProperty('--lift')
+  footer?.style.removeProperty('--arc')
+ }
+ render()
+})
 render()
 all('.circle,nav a').forEach(el=>{
  el.onpointermove=e=>{if(!fine.matches||reduced.matches)return
@@ -151,9 +174,12 @@ function drawKnot(canvas){
  canvas.width=canvas.height=600;paint()
  canvas.onpointermove=e=>{aim=(e.offsetY/canvas.clientHeight-.5)*1.8}
  canvas.onpointerleave=()=>aim=0
- new IntersectionObserver(([entry])=>{
+ let visible=false
+ function sync(){
   cancelAnimationFrame(raf)
-  if(entry.isIntersecting&&!reduced.matches)raf=requestAnimationFrame(frame)
- }).observe(canvas)
+  if(visible&&!reduced.matches)raf=requestAnimationFrame(frame)
+ }
+ reduced.addEventListener('change',sync)
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas)
 }
 if($('#knot'))drawKnot($('#knot'))
