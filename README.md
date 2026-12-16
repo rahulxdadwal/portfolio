@@ -1,5 +1,7 @@
 # Rahul Dadwal · Portfolio
 
+[Live portfolio](https://rahulxdadwal.github.io/portfolio/) · GitHub Pages publishes `dist/` after checks pass on `main`.
+
 Static portfolio with project case studies, a filterable archive, a WebGL hero and a canvas illustration. The contact form prepares a draft in the visitor’s email client.
 
 ## Run locally
