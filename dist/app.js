@@ -1,25 +1,120 @@
-const names=['On-device AI','Financial research','Computer vision','Predictive maintenance','Creative AI','Developer tools','Agent evaluation']
-const images=[5,1,0,2,3,4]
-const archive=document.querySelector('#archive')
-archive.innerHTML=repos.map(r=>link(r,base+r)).join('')
-work.forEach(([name,repo,desc,...more],i)=>{
- const row=document.createElement('details')
- const img=i<6?'<img src="demo'+images[i]+'.jpg" loading="lazy" alt="'+name+' preview">':''
- row.innerHTML='<summary><span>'+name+'</span><small>'+names[i]+'</small></summary><div class="info inner"><div>'+desc+'<div class="links">'+link('GitHub',base+repo)+more.map((v,k)=>k%2?'':link(v,more[k+1])).join('')+'</div></div>'+img+'</div>'
- document.querySelector('#projects').append(row)
- if(img)document.querySelector('.rail').insertAdjacentHTML('beforeend',link(img,more[1]))
-})
-const toggle=document.querySelector('#toggle'),menu=document.querySelector('#menu')
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const reduced=matchMedia('(prefers-reduced-motion:reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)')
+const menu=$('#menu'),toggle=$('#toggle')
 toggle.onclick=()=>{menu.showModal();toggle.setAttribute('aria-expanded','true')}
 menu.onclick=e=>{if(e.target!==menu||e.clientX<menu.getBoundingClientRect().left)menu.close()}
 menu.onclose=()=>toggle.setAttribute('aria-expanded','false')
-const rail=document.querySelector('.rail')
-let manual=false
-for(const ev of ['pointerdown','focusin','wheel'])rail.addEventListener(ev,()=>manual=true,{passive:true})
-function update(){
- toggle.classList.toggle('show',scrollY>innerHeight*.5)
- const progress=1-rail.getBoundingClientRect().top/innerHeight
- if(!manual && !matchMedia('(prefers-reduced-motion: reduce)').matches && innerWidth>850)
-   rail.scrollLeft=(rail.scrollWidth-rail.clientWidth)*Math.min(1,Math.max(0,progress))
+const preview=$('#preview'),track=preview.firstElementChild,rows=all('.project')
+let active=null,px=0,py=0,fx=0,fy=0,frame
+function follow(){
+ const speed=reduced.matches?1:.23
+ fx+=(px-fx)*speed;fy+=(py-fy)*speed
+ preview.style.translate=fx+'px '+fy+'px'
+ frame=Math.abs(fx-px)+Math.abs(fy-py)>.25?requestAnimationFrame(follow):0
 }
-window.addEventListener('scroll',update,{passive:true});update()
+function hide(){active=null;preview.classList.remove('live')}
+function point(x,y){
+ const half=preview.offsetWidth/2
+ px=Math.min(innerWidth-half-8,Math.max(x,half+8))
+ py=Math.min(innerHeight-half-8,Math.max(y,half+8))
+ if(!active){fx=px;fy=py}
+ if(!frame)follow()
+}
+rows.forEach((row,i)=>{
+ const tile=row.querySelector('.tile').cloneNode(true)
+ tile.style.background=row.style.getPropertyValue('--tint');track.append(tile)
+ row.addEventListener('pointermove',e=>{
+ if(!fine.matches||innerWidth<800||row.closest('.grid')||e.pointerType==='touch')return
+ point(e.clientX,e.clientY)
+ if(active===row)return
+ track.style.transition=active?'':'none'
+ track.style.transform='translateY(-'+i*100+'%)'
+ active=row;preview.classList.add('live')
+ })
+ row.onpointerleave=e=>{if(!e.relatedTarget?.closest?.('.project'))hide()}
+ row.onclick=hide
+})
+window.addEventListener('blur',hide)
+document.addEventListener('pointermove',e=>{if(active&&!e.target.closest('.project'))hide()})
+const stage=$('#projects')
+all('.filters button').forEach(button=>button.onclick=()=>{
+ hide()
+ if(button.classList.contains('layout')){
+ const grid=stage.classList.toggle('grid');button.textContent=grid?'List view':'Grid view';button.setAttribute('aria-pressed',grid)
+ }else{
+ all('.filters button:not(.layout)').forEach(b=>b.setAttribute('aria-pressed',b===button))
+ rows.forEach(r=>r.hidden=button.textContent!=='All'&&r.dataset.group!==button.textContent)
+ }
+ if(!reduced.matches)rows.filter(r=>!r.hidden).forEach((row,i)=>row.animate([{opacity:0,translate:'0 20px'},{opacity:1,translate:'0 0'}],{duration:350,delay:i*25,fill:'backwards'}))
+})
+const zoom=$('#zoom')
+all('.enlarge').forEach(btn=>btn.onclick=()=>{const img=btn.firstElementChild;zoom.querySelector('img')?.remove();zoom.append(img.cloneNode());zoom.showModal()})
+zoom.onclick=()=>zoom.close()
+const clock=$('time')
+function tick(){clock.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})}
+if(clock){tick();setInterval(tick,10000)}
+if($('form')){
+ $('.copy').onclick=async e=>{const btn=e.currentTarget;try{await navigator.clipboard.writeText($('.email').textContent);btn.textContent='Email copied'}catch{window.getSelection().selectAllChildren($('.email'));btn.textContent='Email selected'}}
+ $('form').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));location.href='mailto:rahulxdadwal@gmail.com?subject='+encodeURIComponent(f.subject)+'&body='+encodeURIComponent(f.message+'\n\n'+f.person+'\n'+f.email)}
+}
+const intro=$('.intro p')
+if(intro)intro.innerHTML=intro.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ')
+const words=all('.intro p span')
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting){entry.target.classList.add('in');observer.unobserve(entry.target)}
+}),{rootMargin:'0px 0px 2% 0px'})
+all('article,.bio,.statement,.steps,.profile h2,.case h2,.case .enlarge,.intro>div').forEach(el=>{el.classList.add('reveal');observer.observe(el)})
+const clamp=v=>Math.max(0,Math.min(1,v))
+const art=$('.sculpture'),nameRail=$('header h1'),gallery=$('.gallery'),footer=$('footer'),showcase=$('.showcase'),meter=$('#meter')
+let last=0,scheduled=false
+function render(){
+ scheduled=false
+ const y=Math.max(0,scrollY),h=innerHeight
+ toggle.classList.toggle('show',y>h*.48)
+ if(active&&last!==y){
+ const next=document.elementFromPoint(px,py)?.closest('.project')
+ if(!next)hide()
+ else if(next!==active){track.style.transition='';track.style.transform='translateY(-'+rows.indexOf(next)*100+'%)';active=next}
+ }
+ last=y
+ meter.style.transform='scaleX('+clamp(y/Math.max(1,document.documentElement.scrollHeight-h))+')'
+ if(reduced.matches)return
+ if(art){
+ const progress=clamp(y/h)
+ art.style.translate='0 '+progress*24+'svh'
+ art.style.rotate=progress*26+'deg'
+ nameRail.style.translate=-progress*42+'vw 0'
+
+ const t=clamp((h-intro.getBoundingClientRect().top)/(h*.48))
+ words.forEach((w,i)=>w.style.opacity=.2+.8*clamp(t*words.length-i))
+ const rect=gallery.getBoundingClientRect()
+ if(rect.top<h&&rect.bottom>0){
+ const f=clamp((h-rect.top)/(h+rect.height))
+ ;[...gallery.children].forEach((el,i)=>el.style.translate=-(i?1-f:f)*Math.max(0,el.offsetWidth-innerWidth)+'px 0')
+ }
+ }
+ if(showcase){
+ const rect=showcase.getBoundingClientRect()
+ showcase.querySelector('img').style.transform='translateY('+((rect.top+rect.height/2-h/2)/h)*9+'%)'
+ }
+ if(footer){
+ const progress=clamp((h-footer.getBoundingClientRect().top)/Math.min(h,footer.offsetHeight))
+ footer.style.setProperty('--lift',-14*(1-progress)+'vh')
+ footer.style.setProperty('--arc',7*(1-progress)+'vw')
+ }
+}
+function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(render)}}
+;['scroll','resize','load','pageshow'].forEach(event=>window.addEventListener(event,queue,{passive:true}))
+render()
+all('.circle,nav a').forEach(el=>{
+ el.onpointermove=e=>{if(!fine.matches||reduced.matches)return
+ const r=el.getBoundingClientRect()
+ el.style.translate=(e.clientX-r.left-r.width/2)*.22+'px '+(e.clientY-r.top-r.height/2)*.25+'px'}
+ el.onpointerleave=()=>el.style.translate=''
+})
+all('.steps button').forEach(button=>button.onclick=()=>{
+ all('.steps button').forEach(b=>b.setAttribute('aria-pressed',b===button))
+ const note=$('.note')
+ note.textContent=button.dataset.note
+ if(!reduced.matches)note.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:280})
+})
