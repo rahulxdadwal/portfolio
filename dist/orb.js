@@ -1,16 +1,22 @@
 // Smooth union of moving spheres in an analytic studio environment.
-function sculpture(canvas){
- const gl=canvas.getContext('webgl',{alpha:true,antialias:false})
- if(!gl)return
- const program=gl.createProgram()
- function shader(type,src){
-  const sh=gl.createShader(type)
-  gl.shaderSource(sh,src);gl.compileShader(sh)
-  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh))
-  gl.attachShader(program,sh)
- }
- shader(gl.VERTEX_SHADER,'attribute vec2 pos;varying vec2 uv;void main(){uv=pos;gl_Position=vec4(pos,0.,1.);}')
- shader(gl.FRAGMENT_SHADER,`precision highp float;
+function sculpture(canvas) {
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: false });
+  if (!gl) return;
+  const program = gl.createProgram();
+  function shader(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(sh));
+    gl.attachShader(program, sh);
+  }
+  shader(
+    gl.VERTEX_SHADER,
+    'attribute vec2 pos;varying vec2 uv;void main(){uv=pos;gl_Position=vec4(pos,0.,1.);}',
+  );
+  shader(
+    gl.FRAGMENT_SHADER,
+    `precision highp float;
  varying vec2 uv;
  uniform float time;
  uniform vec2 pointer;
@@ -46,32 +52,66 @@ function sculpture(canvas){
  col+=vec3(.18,.2,.54)*exp(-abs(r.y+.73)*6.)*(1.-smoothstep(-.8,.2,n.y));
  col+=vec3(.58,.64,1.)*rim;
  col+=vec3(.33,.35,.67)*smoothstep(.973,1.,abs(r.x))*smoothstep(-.8,.2,r.y);
- gl_FragColor=vec4(col,1.);}`)
- gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return
- gl.useProgram(program)
- const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf)
- gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
- const pos=gl.getAttribLocation(program,'pos')
- gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0)
- const time=gl.getUniformLocation(program,'time'),ptr=gl.getUniformLocation(program,'pointer')
- let x=0,y=0,tx=0,ty=0,t=.76,prev=0,visible=true,frame
- const reduce=matchMedia('(prefers-reduced-motion: reduce)')
- function resize(){
- const s=Math.min(1000,Math.ceil(canvas.clientWidth*devicePixelRatio))
- canvas.width=canvas.height=s;gl.viewport(0,0,s,s);paint()
- }
- function paint(){
- gl.uniform1f(time,t);gl.uniform2f(ptr,x,y);gl.drawArrays(gl.TRIANGLES,0,3)
- }
- function loop(now){
- if(!visible||reduce.matches)return
- if(now-prev>32){t+=Math.min(70,now-prev)*.00039;prev=now;x+=(tx-x)*.09;y+=(ty-y)*.09;paint()}
- frame=requestAnimationFrame(loop)
- }
- function restart(){cancelAnimationFrame(frame);frame=requestAnimationFrame(loop)}
- window.addEventListener('pointermove',ev=>{tx=1-2*ev.clientX/innerWidth;ty=2*ev.clientY/innerHeight-1})
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;restart()}).observe(canvas)
- new ResizeObserver(resize).observe(canvas);reduce.addEventListener('change',restart)
- resize();canvas.classList.add('active');restart()
+ gl_FragColor=vec4(col,1.);}`,
+  );
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  gl.useProgram(program);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(program, 'pos');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const time = gl.getUniformLocation(program, 'time'),
+    ptr = gl.getUniformLocation(program, 'pointer');
+  let x = 0,
+    y = 0,
+    tx = 0,
+    ty = 0,
+    t = 0.76,
+    prev = 0,
+    visible = true,
+    frame;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function resize() {
+    const s = Math.min(1000, Math.ceil(canvas.clientWidth * devicePixelRatio));
+    canvas.width = canvas.height = s;
+    gl.viewport(0, 0, s, s);
+    paint();
+  }
+  function paint() {
+    gl.uniform1f(time, t);
+    gl.uniform2f(ptr, x, y);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function loop(now) {
+    if (!visible || reduce.matches) return;
+    if (now - prev > 32) {
+      t += Math.min(70, now - prev) * 0.00039;
+      prev = now;
+      x += (tx - x) * 0.09;
+      y += (ty - y) * 0.09;
+      paint();
+    }
+    frame = requestAnimationFrame(loop);
+  }
+  function restart() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(loop);
+  }
+  window.addEventListener('pointermove', (ev) => {
+    tx = 1 - (2 * ev.clientX) / innerWidth;
+    ty = (2 * ev.clientY) / innerHeight - 1;
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    restart();
+  }).observe(canvas);
+  new ResizeObserver(resize).observe(canvas);
+  reduce.addEventListener('change', restart);
+  resize();
+  canvas.classList.add('active');
+  restart();
 }
-sculpture(document.querySelector('canvas'))
+sculpture(document.querySelector('canvas'));

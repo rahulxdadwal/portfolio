@@ -1,65 +1,324 @@
-.profile.inner,.overview.inner{width:min(82%,1440px)}
-.profile.subpage{padding-top:4vw}
-.portrait{display:grid;grid-template-columns:1.25fr 1fr;gap:3vw;align-items:center;padding:1vw 0 5vw}
-.portrait canvas{aspect-ratio:1;width:100%;height:auto;align-self:center}
-.eyebrow,#about .eyebrow{font-size:14px;display:flex;align-items:center;gap:12px;color:inherit}
-.eyebrow:before{content:'';width:8px;height:8px;border-radius:50%;background:#6169ff}
-.portrait h1{margin:1.7vw 0 2vw;font-size:clamp(52px,7vw,126px)}
-.portrait .lead{font-size:clamp(20px,1.85vw,34px);line-height:1.38;letter-spacing:-.026em;color:#484a56;max-width:36ch}
-.actions{gap:12px;margin-top:2.7vw}
-.actions .resume{margin:0;font-size:clamp(15px,1.12vw,20px);padding:1em 1.6em;display:grid;place-items:center}
-.actions .resume:first-child{background:var(--ink);color:white}
-.actions .resume:hover{background:var(--blue);color:white}
-.profile section,.overview .career{display:grid;grid-template-columns:32% 1fr;margin:0;padding:5vw 0;border-top:1px solid #ccc}
-.profile section h2,.overview .career h2{grid-row:1 / span 12;color:var(--ink);letter-spacing:-.047em;font-size:clamp(30px,3vw,58px);line-height:1.07;margin:0 3vw 0 0;align-self:start;position:sticky;top:40px}
-.profile article,.overview article{position:relative;padding:2vw 0;display:flex;flex-direction:column;gap:.5em;grid-column:2;border-top:1px solid #ddd;line-height:1.45}
-.profile article:first-of-type,.overview article:first-of-type{padding-top:0;border:0}
-.profile article:last-of-type,.overview article:last-of-type{padding-bottom:0}
-.profile article h3,.overview article h3{font-size:clamp(22px,2vw,37px);line-height:1.2;width:auto;letter-spacing:-.032em}
-.profile article p,.overview article p{max-width:58ch;color:#545561;line-height:1.55}
-.profile article h3 a{text-decoration:none}
-.profile article a:hover{color:var(--blue)}
-.profile .career article,.overview .career article{flex-direction:row;gap:1em;justify-content:space-between;align-items:start}
-.career article p{margin-top:.36em}
-.career article .detail{font-size:.95em;color:#686a72}
-.career small{font-size:clamp(14px,1.05vw,18px);color:#646674;white-space:nowrap;padding-top:.4em}
-.career .incoming{background:#e8ebff;color:#353cca;border-radius:30px;padding:.35em .95em}
-#about{background:#101116;padding:8vw 0}
-.overview{display:grid;grid-template-columns:40% 1fr;gap:8%}
-.overview .career{display:block;padding:0;border:0}
-.overview .career h2{font-size:clamp(26px,2.3vw,44px);color:white;position:static;margin-bottom:2.3vw}
-.overview .career article{border-color:#ffffff24;padding-block:1.7vw}
-.overview .career h3{font-size:clamp(21px,1.7vw,33px)}
-.overview .career p,.summary>div:not(.actions){color:#c5c6d1}
-.overview .career .detail{display:none}
-.overview .career small{color:#afb1bd}
-.overview .incoming{background:#2d3156;color:#c6caff!important}
-.summary{align-self:start;position:sticky;top:8vw}
-.summary>p{font-size:clamp(44px,5.35vw,100px);line-height:1.02;letter-spacing:-.055em;margin:2vw 0}
-.summary em{font-family:Georgia,serif;color:#abb1ff;font-weight:400}
-.summary>div:not(.actions){max-width:40ch;line-height:1.55;margin-top:1.1em}
-.summary .actions .resume:first-child{background:#f8f8ff;color:var(--ink)}
-.summary .actions .resume:hover{background:var(--blue);color:white}
-.home footer:before{background:#101116}
-@media(max-width:1050px){
-.overview{grid-template-columns:1fr;gap:54px}.summary{position:static;display:grid;grid-template-columns:1fr 1fr;column-gap:5vw}.summary>p,.summary .actions,.summary h2{grid-column:1}.summary>div:not(.actions){grid-column:2}.summary>div:nth-child(3){grid-row:2}.summary>div:nth-child(4){grid-row:3}
-.overview .career article{padding-block:24px}
-.portrait{grid-template-columns:1.5fr 1fr;padding:6vw 0 9vw}
+.profile.inner,
+.overview.inner {
+  width: min(82%, 1440px);
 }
-@media(max-width:760px){
-.profile.inner,.overview.inner{width:87%}
-.portrait,.summary,.profile section{display:block}
-.portrait{padding:13vw 0 4vw}.portrait canvas{display:block;width:min(74vw,340px);margin:5vw auto 0}
-.portrait h1{font-size:13vw;margin:6vw 0}
-.profile section{padding:11vw 0}
-.profile section h2,.overview .career h2{position:static;margin:0 0 32px;font-size:32px}
-.profile section h2{color:var(--blue)}
-.profile article,.overview .career article{padding:22px 0}
-.profile .career article,.overview .career article{flex-direction:column-reverse;gap:.65em}
-.career small{padding-top:0}
-#about{padding:18vw 0}
-.summary>p{margin:7vw 0;font-size:12.4vw}
-.actions{margin-top:28px;gap:9px}
-.actions .resume{padding:.95em 1.1em;font-size:14px}
+.profile.subpage {
+  padding-top: 4vw;
 }
-.home footer{padding-top:14vw}.overview .career article:first-of-type{padding-top:0}
+.portrait {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 3vw;
+  align-items: center;
+  padding: 1vw 0 5vw;
+}
+.portrait canvas {
+  aspect-ratio: 1;
+  width: 100%;
+  height: auto;
+  align-self: center;
+}
+.eyebrow,
+#about .eyebrow {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+}
+.eyebrow:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6169ff;
+}
+.portrait h1 {
+  margin: 1.7vw 0 2vw;
+  font-size: clamp(52px, 7vw, 126px);
+}
+.portrait .lead {
+  font-size: clamp(20px, 1.85vw, 34px);
+  line-height: 1.38;
+  letter-spacing: -0.026em;
+  color: #484a56;
+  max-width: 36ch;
+}
+.actions {
+  gap: 12px;
+  margin-top: 2.7vw;
+}
+.actions .resume {
+  margin: 0;
+  font-size: clamp(15px, 1.12vw, 20px);
+  padding: 1em 1.6em;
+  display: grid;
+  place-items: center;
+}
+.actions .resume:first-child {
+  background: var(--ink);
+  color: white;
+}
+.actions .resume:hover {
+  background: var(--blue);
+  color: white;
+}
+.profile section,
+.overview .career {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  margin: 0;
+  padding: 5vw 0;
+  border-top: 1px solid #ccc;
+}
+.profile section h2,
+.overview .career h2 {
+  grid-row: 1 / span 12;
+  color: var(--ink);
+  letter-spacing: -0.047em;
+  font-size: clamp(30px, 3vw, 58px);
+  line-height: 1.07;
+  margin: 0 3vw 0 0;
+  align-self: start;
+  position: sticky;
+  top: 40px;
+}
+.profile article,
+.overview article {
+  position: relative;
+  padding: 2vw 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  grid-column: 2;
+  border-top: 1px solid #ddd;
+  line-height: 1.45;
+}
+.profile article:first-of-type,
+.overview article:first-of-type {
+  padding-top: 0;
+  border: 0;
+}
+.profile article:last-of-type,
+.overview article:last-of-type {
+  padding-bottom: 0;
+}
+.profile article h3,
+.overview article h3 {
+  font-size: clamp(22px, 2vw, 37px);
+  line-height: 1.2;
+  width: auto;
+  letter-spacing: -0.032em;
+}
+.profile article p,
+.overview article p {
+  max-width: 58ch;
+  color: #545561;
+  line-height: 1.55;
+}
+.profile article h3 a {
+  text-decoration: none;
+}
+.profile article a:hover {
+  color: var(--blue);
+}
+.profile .career article,
+.overview .career article {
+  flex-direction: row;
+  gap: 1em;
+  justify-content: space-between;
+  align-items: start;
+}
+.career article p {
+  margin-top: 0.36em;
+}
+.career article .detail {
+  font-size: 0.95em;
+  color: #686a72;
+}
+.career small {
+  font-size: clamp(14px, 1.05vw, 18px);
+  color: #646674;
+  white-space: nowrap;
+  padding-top: 0.4em;
+}
+.career .incoming {
+  background: #e8ebff;
+  color: #353cca;
+  border-radius: 30px;
+  padding: 0.35em 0.95em;
+}
+#about {
+  background: #101116;
+  padding: 8vw 0;
+}
+.overview {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 8%;
+}
+.overview .career {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.overview .career h2 {
+  font-size: clamp(26px, 2.3vw, 44px);
+  color: white;
+  position: static;
+  margin-bottom: 2.3vw;
+}
+.overview .career article {
+  border-color: #ffffff24;
+  padding-block: 1.7vw;
+}
+.overview .career h3 {
+  font-size: clamp(21px, 1.7vw, 33px);
+}
+.overview .career p,
+.summary > div:not(.actions) {
+  color: #c5c6d1;
+}
+.overview .career .detail {
+  display: none;
+}
+.overview .career small {
+  color: #afb1bd;
+}
+.overview .incoming {
+  background: #2d3156;
+  color: #c6caff !important;
+}
+.summary {
+  align-self: start;
+  position: sticky;
+  top: 8vw;
+}
+.summary > p {
+  font-size: clamp(44px, 5.35vw, 100px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  margin: 2vw 0;
+}
+.summary em {
+  font-family: Georgia, serif;
+  color: #abb1ff;
+  font-weight: 400;
+}
+.summary > div:not(.actions) {
+  max-width: 40ch;
+  line-height: 1.55;
+  margin-top: 1.1em;
+}
+.summary .actions .resume:first-child {
+  background: #f8f8ff;
+  color: var(--ink);
+}
+.summary .actions .resume:hover {
+  background: var(--blue);
+  color: white;
+}
+.home footer:before {
+  background: #101116;
+}
+@media (max-width: 1050px) {
+  .overview {
+    grid-template-columns: 1fr;
+    gap: 54px;
+  }
+  .summary {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5vw;
+  }
+  .summary > p,
+  .summary .actions,
+  .summary h2 {
+    grid-column: 1;
+  }
+  .summary > div:not(.actions) {
+    grid-column: 2;
+  }
+  .summary > div:nth-child(3) {
+    grid-row: 2;
+  }
+  .summary > div:nth-child(4) {
+    grid-row: 3;
+  }
+  .overview .career article {
+    padding-block: 24px;
+  }
+  .portrait {
+    grid-template-columns: 1.5fr 1fr;
+    padding: 6vw 0 9vw;
+  }
+}
+@media (max-width: 760px) {
+  .profile.inner,
+  .overview.inner {
+    width: 87%;
+  }
+  .portrait,
+  .summary,
+  .profile section {
+    display: block;
+  }
+  .portrait {
+    padding: 13vw 0 4vw;
+  }
+  .portrait canvas {
+    display: block;
+    width: min(74vw, 340px);
+    margin: 5vw auto 0;
+  }
+  .portrait h1 {
+    font-size: 13vw;
+    margin: 6vw 0;
+  }
+  .profile section {
+    padding: 11vw 0;
+  }
+  .profile section h2,
+  .overview .career h2 {
+    position: static;
+    margin: 0 0 32px;
+    font-size: 32px;
+  }
+  .profile section h2 {
+    color: var(--blue);
+  }
+  .profile article,
+  .overview .career article {
+    padding: 22px 0;
+  }
+  .profile .career article,
+  .overview .career article {
+    flex-direction: column-reverse;
+    gap: 0.65em;
+  }
+  .career small {
+    padding-top: 0;
+  }
+  #about {
+    padding: 18vw 0;
+  }
+  .summary > p {
+    margin: 7vw 0;
+    font-size: 12.4vw;
+  }
+  .actions {
+    margin-top: 28px;
+    gap: 9px;
+  }
+  .actions .resume {
+    padding: 0.95em 1.1em;
+    font-size: 14px;
+  }
+}
+.home footer {
+  padding-top: 14vw;
+}
+.overview .career article:first-of-type {
+  padding-top: 0;
+}
