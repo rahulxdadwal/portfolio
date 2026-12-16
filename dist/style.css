@@ -742,3 +742,16 @@ h1 {
     font-size: 13vw;
   }
 }
+
+/* Room for a detached droplet without changing the size of the main form. */
+.sculpture canvas {
+  width: 150%;
+  height: 150%;
+  position: absolute;
+  top: -25%;
+  left: -25%;
+}
+header {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
