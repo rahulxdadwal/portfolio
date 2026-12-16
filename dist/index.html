@@ -1,57 +1,41 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rahul Dadwal — Software Engineering & Applied AI</title>
-<style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#fafaf8;color:#191a19;font:16px Arial,Helvetica,sans-serif;--accent:#f04a16;--line:1px solid #d7d7d3}main{width:min(88%,1280px);margin:auto}nav,header,article,footer,.links,aside{display:flex;align-items:center;gap:24px}nav{height:88px;border-bottom:var(--line);font-size:15px}a,summary{color:inherit;text-decoration:none;cursor:pointer;font-weight:500}a:hover,summary:hover{color:#cd3800;text-decoration:underline;text-underline-offset:4px}nav b{margin-right:auto;font-size:22px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}svg{color:var(--accent)}.btn{padding:12px 20px;border-radius:30px;background:#191a19;color:white}.btn:hover{background:#cc3904;color:white;text-decoration:none}header{position:relative;isolation:isolate;padding:clamp(68px,8vw,120px) 0;overflow:hidden}canvas{position:absolute;right:0;width:50%;height:100%;z-index:-1}small,aside,summary{font:14px/1.5 'Courier New',monospace;letter-spacing:.03em}small{text-transform:uppercase;font-weight:bold}h1,h2,h3,p{margin:0}h1{font-size:clamp(74px,8.5vw,126px);line-height:.95;letter-spacing:-.068em;margin:22px 0 26px}span{color:var(--accent)}p{color:#545552;line-height:1.55;max-width:56ch}header p{font-size:clamp(18px,1.5vw,22px);max-width:min(45vw,530px);letter-spacing:-.02em}header .links{margin-top:32px}.links{flex-wrap:wrap;gap:14px 21px}.links a:not(.btn),article a,details a{border-bottom:1px solid #aaa;padding-bottom:3px}.links a:hover,article a:hover,details a:hover{border-color:currentColor;text-decoration:none}section,footer{border-top:1.5px solid;padding:42px 0 60px}h2{font-size:clamp(38px,4vw,60px);letter-spacing:-.06em}article{border-top:var(--line);padding:28px 0;justify-content:space-between}h2+#projects,h2+article{margin-top:32px}h3{font-size:25px;letter-spacing:-.04em;margin-bottom:8px}article .links{justify-content:flex-end;min-width:185px}aside{align-self:flex-start;white-space:nowrap}details{border-top:var(--line);padding-top:24px}summary{font-size:16px}details div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px;margin-top:26px;overflow-wrap:anywhere}details a{width:fit-content}footer{flex-wrap:wrap;justify-content:space-between}footer h2{width:100%}footer>a{font-size:clamp(20px,3vw,42px);letter-spacing:-.05em}
-@media(max-width:800px){nav{gap:15px;height:72px;font-size:14px}nav .btn{padding:10px 14px}header{padding:58px 0 0;display:block}h1{font-size:14vw}header p{max-width:510px}canvas{position:relative;width:100%;height:57vw;display:block;margin:0 auto}article{align-items:flex-start;flex-direction:column;gap:18px}article .links{justify-content:flex-start}aside{order:-1}small{font-size:12px}section{padding:30px 0 44px}}@media(max-width:500px){nav b{font-size:0;gap:0}nav{gap:12px}header .links{gap:15px;font-size:15px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rahul Dadwal — Software Engineer</title>
+<meta name="description" content="Rahul Dadwal’s engineering portfolio. Applied AI research, software projects and experience at Thapar Institute and Samsung PRISM.">
+<link rel="preload" href="inter.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header id="home">
+<nav><a class="brand" href="#home">© Code by Rahul</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="sculpture"><canvas aria-hidden="true"></canvas></div>
+<div class="place">Based in<br>Patiala,<br>India<div class="globe"><svg viewBox="-25 -25 50 50" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><circle r="21"/><ellipse rx="10" ry="21"/><path d="M-21 0H21 M-18 -11Q0 -6 18 -11 M-18 11Q0 6 18 11"/></svg></div></div>
+<div class="role"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3L28 28M28 7V28H7"/></svg>Software Engineer<br>AI &amp; Full-Stack</div>
+<h1 aria-label="Rahul Dadwal"><span aria-hidden="true">Rahul Dadwal —&nbsp;</span><span aria-hidden="true">Rahul Dadwal —&nbsp;</span><span aria-hidden="true">Rahul Dadwal —&nbsp;</span></h1>
+</header>
+<button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Open navigation"></button>
+<dialog id="menu"><button aria-label="Close navigation">×</button><a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="Rahul-Dadwal-Resume.pdf" target="_blank">Résumé</a></dialog>
 <main>
-<nav><b><svg width="32" height="32" viewBox="-16 -16 32 32" aria-hidden="true"><path stroke="currentColor" stroke-width="5" d="M0 -16V16M-16 0H16M-11 -11L11 11M11 -11L-11 11"/></svg>RD</b><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a class="btn" href="Rahul-Dadwal-Resume.pdf">Résumé</a></nav>
-<header><div><small>Software engineering &amp; applied AI</small>
-<h1>Rahul Dadwal<span>.</span></h1>
-<p>I study computer science at Thapar Institute in Patiala. I build software that maps research, analyses financial filings and predicts when machines need maintenance.</p>
-<div class="links"><a class="btn" href="#work">View projects</a><a href="https://github.com/rahulxdadwal/">GitHub</a><a href="https://www.linkedin.com/in/rahulxdadwal/">LinkedIn</a></div></div><canvas aria-hidden="true"></canvas></header>
-<section id="work"><h2>Selected work</h2>
-<div id="projects"></div>
-<details><summary>All 23 public repositories</summary><div id="archive"></div></details></section>
-<section id="experience"><h2>Experience</h2>
-<article><div><h3>Optum</h3><p>Incoming Technology Development Program Intern</p></div><aside>Summer internship</aside></article>
-<article><div><h3>Samsung PRISM</h3><p>Research intern working on compressing language and graph models for packet classification and network anomaly detection.</p></div><aside>Started July 2026</aside></article>
-<article><div><h3>Experiential Learning Centre, Thapar</h3><p>As a research intern, I combined readings from gas sensors to help a drone identify hazardous gases in noisy environments.</p></div><aside>June – July 2026</aside></article>
+<section class="intro inner">
+<p>I build software that turns open tabs into research maps, financial filings into evidence, and sensor readings into early warnings.</p>
+<div>I'm Rahul, a computer science student at Thapar Institute and an incoming Technology Development Program Intern at Optum.<a class="circle" href="#about">About me</a></div>
 </section>
-<footer id="contact"><h2>Get in touch<span>.</span></h2><a href="mailto:rahulxdadwal@gmail.com">rahulxdadwal@gmail.com</a><div class="links"><a href="https://www.credly.com/users/rahulxdadwal">Credly</a><a href="https://www.codechef.com/users/rahulxdadwal">CodeChef</a><a href="Rahul-Dadwal-Resume.pdf" download>Download résumé</a></div></footer>
+<section id="work"><h2 class="label inner">Recent work</h2><div id="projects"></div>
+<details class="all"><summary>All repositories <sup>23</sup></summary><div id="archive"></div></details>
+<div class="rail" aria-label="Project previews"></div></section>
+<div class="dark"><section id="about"><div class="inner"><h2 class="label">About me</h2>
+<p class="statement">I like building things that work <em>outside the lab.</em></p>
+<div class="bio"><p>I study computer science and engineering at Thapar Institute in Patiala, where I’m working toward my B.E. in 2028. I’m especially interested in how machine learning models run on devices with limited memory and compute.</p><p>My first version of FinAgent won the Innovation Award at Ulster University’s 2025 Agentic AI Hackathon with Team REAPERS. Away from the keyboard, I led a campus drive that raised ₹40,000 for Punjab flood relief.</p></div>
+<h2 class="label">Experience</h2>
+<article><h3>Optum</h3><p>Incoming Technology Development Program Intern</p></article>
+<article><h3>Samsung PRISM</h3><p>Research intern · Started July 2026<br>Compressing language and graph models for network anomaly detection.</p></article>
+<article><h3>Cisco Networking Academy</h3><p>June – August 2026<br>Completed the Cisco AICTE Virtual Internship Program in Artificial Intelligence.</p></article>
+<article><h3>Thapar ELC</h3><p>Research intern · June – July 2026<br>Combined sensor readings to identify hazardous gases from a drone.</p></article>
+<a class="resume" href="Rahul-Dadwal-Resume.pdf" download>Download résumé</a>
+</div></section></div>
 </main>
-<script>
-const base='https://github.com/rahulxdadwal/'
-const work=[
-['MERIDIAN','UCS503p-202627-MERIDIAN','A browser extension that groups related tabs and papers on a map. I built the on-device search engine and interactive canvas.','Documentation','https://rahulxdadwal.github.io/UCS503p-202627-MERIDIAN/'],
-['FinAgent 2.0','finAgent-2.0','AI agents compare opposing investment arguments using company filings, risk estimates and historical backtests.','Demo','https://finagent-2-0.onrender.com','Original project',base+'agentic-Ai'],
-['SmartWaste360','smartwaste360','A city dashboard that identifies 28 waste categories and forecasts when bins need collection.','Demo','https://rahul-smartwaste360.vercel.app/'],
-['Turbofan life prediction','turbofan-RUL-prediction','Deep learning models estimate how many operating cycles an engine has left from NASA sensor data.','Predictor','https://rahulxdadwal.github.io/turbofan-RUL-prediction/?api=https://turbofan-rul-api.onrender.com#predictor'],
-['FlowState','flowstate-ibm-bob','A creative workspace that turns voice notes, photos and text into structured drafts.','Demo','https://flowstate-ibm-bob.vercel.app/'],
-['AI Software Compiler','ai-software-compiler','A compiler that translates plain-language product requirements into validated application configurations.','Demo','https://rahul-ai-software-compiler.vercel.app/'],
-['OpenEnv','openEnv','An evaluation environment that scores how AI agents prioritise support tickets, choose actions and communicate with customers.']]
-const link=(name,url)=>'<a target="_blank" rel="noopener" href="'+url+'">'+name+'</a>'
-document.querySelector('#projects').innerHTML=work.map(([name,repo,desc,...extra])=>'<article><div><h3>'+name+'</h3><p>'+desc+'</p></div><div class="links">'+link('GitHub',base+repo)+extra.map((v,i)=>i%2?'':link(v,extra[i+1])).join('')+'</div></article>').join('')
-const repos=["agentic-Ai", "ai-software-compiler", "cognitive-computing", "customer_churn_prediction", "device-repair-management-system-", "DS-Lab-2P11", "DS_lab", "finAgent-2.0", "flowstate-ibm-bob", "flutter_assignments", "google-drive-mini-clone-", "hello", "image-processor-", "localrepo", "Machine-Learning-Algorithms-Materials", "MLSC_2", "my-env", "openEnv", "smartwaste360", "software-engineering-project", "turbofan-RUL-prediction", "UCS503p-202627-MERIDIAN", "waste-classification"]
-document.querySelector('#archive').innerHTML=repos.map(r=>link(r,base+r)).join('')
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
-function draw(){
- const w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio
- canvas.width=w*d;canvas.height=h*d
- ctx.scale(d*w/600,d*h/530)
- ctx.lineWidth=1.35
- for(let i=0;i<94;i++){
- const t=i/93
- ctx.beginPath()
- for(let j=0;j<=240;j++){
- const x=j/240,g=(c,b)=>Math.exp(-(((x-c)/b)**2))
- const y=306+150*t-(230-175*t)*g(.63+.19*t,.17+.05*t)-(35+82*t)*g(.88-.48*t,.14)+24*Math.sin(x*9+4*t)
- ctx.lineTo(600*x,y)
- }
- 
- ctx.strokeStyle='hsl('+(12+11*t)+' 94% '+(46+10*t)+'%)';ctx.stroke();ctx.lineTo(600,530);ctx.lineTo(0,530);ctx.fillStyle="#fafaf8";ctx.fill()
- }
-}
-new ResizeObserver(draw).observe(canvas)
-</script></html>
+<footer id="contact"><div class="inner"><h2><span>RD</span>Let’s work<br>together</h2><div class="line"><a class="circle" href="mailto:rahulxdadwal@gmail.com">Get in touch</a></div>
+<a class="email" href="mailto:rahulxdadwal@gmail.com">rahulxdadwal@gmail.com</a>
+<div class="social"><a href="https://github.com/rahulxdadwal/">GitHub</a><a href="https://www.linkedin.com/in/rahulxdadwal/">LinkedIn</a><a href="https://www.credly.com/users/rahulxdadwal">Credly</a><a href="https://www.codechef.com/users/rahulxdadwal">CodeChef</a><a href="#home">Back to top</a></div>
+</div></footer>
+<script src="data.js"></script><script src="app.js"></script><script src="orb.js"></script></body></html>
