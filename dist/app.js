@@ -118,3 +118,42 @@ all('.steps button').forEach(button=>button.onclick=()=>{
  note.textContent=button.dataset.note
  if(!reduced.matches)note.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:280})
 })
+
+// A torus knot traced by rings. The projection responds to pointer position.
+function drawKnot(canvas){
+ const ctx=canvas.getContext('2d')
+ let spin=0,tilt=0,aim=0,raf,previous=0
+ function paint(){
+  ctx.clearRect(0,0,600,600)
+  const points=[]
+  for(let j=0;j<224;j++){
+   const t=j*Math.PI/112
+   const a=2*t+spin, r=139+59*Math.cos(3*t)
+   const x=r*Math.cos(a),y=r*Math.sin(a),z=77*Math.sin(3*t)
+   const v=tilt+.43
+   points.push([300+x,300+y*Math.cos(v)-z*Math.sin(v),z*Math.cos(v)+y*Math.sin(v)])
+  }
+  points.map(([x,y,z],i)=>{
+   const next=points[(i+1)%points.length]
+   const dx=next[0]-x,dy=next[1]-y,dz=next[2]-z
+   return {x,y,z,angle:Math.atan2(dy,dx),width:Math.abs(dz)/Math.hypot(dx,dy,dz)}
+  }).sort((a,b)=>a.z-b.z).forEach(({x,y,z,angle,width})=>{
+   ctx.beginPath()
+   ctx.ellipse(x,y,62*width,62,angle,0,Math.PI*2)
+   ctx.fillStyle='rgba(244,245,255,.14)';ctx.fill()
+   ctx.strokeStyle='hsl(235,85%,'+(58-z*.102)+'%)';ctx.lineWidth=2.1;ctx.stroke()
+  })
+ }
+ function frame(now){
+  if(now-previous>32){spin+=.004;tilt+=(aim-tilt)*.09;paint();previous=now}
+  raf=requestAnimationFrame(frame)
+ }
+ canvas.width=canvas.height=600;paint()
+ canvas.onpointermove=e=>{aim=(e.offsetY/canvas.clientHeight-.5)*1.8}
+ canvas.onpointerleave=()=>aim=0
+ new IntersectionObserver(([entry])=>{
+  cancelAnimationFrame(raf)
+  if(entry.isIntersecting&&!reduced.matches)raf=requestAnimationFrame(frame)
+ }).observe(canvas)
+}
+if($('#knot'))drawKnot($('#knot'))
