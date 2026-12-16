@@ -22,3 +22,7 @@ Open [localhost](http://127.0.0.1:8765). Run `node check.cjs --links` to list ex
 - Regenerate HTML and SVG files with `node build.cjs` and run the checks again.
 
 Before publishing, test keyboard navigation, reduced motion, touch interactions, project filters and browser Back. Review the résumé and contact details before making the repository public.
+
+## Checks
+
+On each push and pull request, GitHub Actions checks the browser scripts, rebuilds the site and verifies that the committed pages match the source. Local checks cover internal links, unique titles, element IDs and image alt attributes.
