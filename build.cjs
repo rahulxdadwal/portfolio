@@ -430,8 +430,20 @@ ${experience}</div></section></div>`;
 function page(file, title, content, mode = 'sub') {
   const home = mode === 'home',
     contact = mode === 'contact';
+  const url = 'https://rahulxdadwal.github.io/portfolio/';
+  const social = `
+<meta property="og:type" content="website">
+<meta property="og:title" content="${home ? 'Rahul Dadwal — Software Engineering &amp; Applied AI' : title + ' · Rahul Dadwal'}">
+<meta property="og:description" content="Explore my work in applied AI, software engineering and machine learning research.">
+<meta property="og:url" content="${home ? url : url + file}">
+<meta property="og:image" content="${url}preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rahul Dadwal — Software Engineering and Applied AI">
+<meta name="twitter:card" content="summary_large_image">`;
   const head = template
     .split('<header')[0]
+    .replace('</head>', social + '\n</head>')
     .replace('<title>', '<title>' + title + ' · ')
     .replace(
       '</head><body>',
