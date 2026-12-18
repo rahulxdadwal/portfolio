@@ -12,7 +12,7 @@ const work = [
     'finAgent-2.0',
     'AI agents compare opposing investment arguments using company filings, risk estimates and historical backtests.',
     'Demo',
-    'https://finagent-2-0.onrender.com',
+    'https://rahulxdadwal.github.io/finAgent-2.0/',
     'Original project',
     base + 'agentic-Ai',
   ],
