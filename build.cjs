@@ -2,10 +2,10 @@ const base = 'https://github.com/rahulxdadwal/';
 const work = [
   [
     'MERIDIAN',
-    'UCS503p-202627-MERIDIAN',
-    'MERIDIAN maps the connections between open tabs and research papers, with search running entirely on the device.',
-    'Documentation',
-    'https://rahulxdadwal.github.io/UCS503p-202627-MERIDIAN/',
+    'meridian',
+    'Meridian lets you search saved tabs and PDFs by meaning and arrange related sources on a map.',
+    'Get v1.1.0',
+    'https://github.com/rahulxdadwal/meridian/releases/tag/v1.1.0',
   ],
   [
     'FinAgent 2.0',
@@ -73,7 +73,7 @@ const repos = [
   'smartwaste360',
   'software-engineering-project',
   'turbofan-RUL-prediction',
-  'UCS503p-202627-MERIDIAN',
+  'meridian',
   'waste-classification',
 ];
 const fs = require('fs');
@@ -117,12 +117,12 @@ work.push(
 const specs = [
   [
     'meridian',
-    'On-device AI',
+    'On-device AI · v1.1.0',
     'AI',
     'Manifest V3 · ONNX · IndexedDB',
     'Tabs and PDFs|MiniLM vectors|Spatial map',
-    'A tab bar preserves the order in which pages were opened. MERIDIAN groups sources by meaning, even when they use different words.',
-    'A background worker runs MiniLM, and eight-bit quantization reduces the storage needed for its vectors in IndexedDB. UMAP turns those vectors into a map that the reader can explore.',
+    'How does a cluster choose a new leader after a failure? In this sample workspace, the closest match is a note on network partitions. Open the result to read the original passage alongside the search results.',
+    'Version 1.1.0 reads compressed PDFs with PDF.js and keeps page references. MiniLM runs locally in a browser worker, so saved material stays searchable offline. With four or more sources, UMAP arranges the cards around any positions the reader has pinned.',
   ],
   [
     'finagent-2',
@@ -257,7 +257,7 @@ const notes = [
   [
     'The extension reads tabs, Markdown and PDFs locally.',
     'MiniLM runs in a browser worker so search can work on the device.',
-    'UMAP projects related passages onto a two-dimensional canvas.',
+    'Drag cards to rearrange the map. Pin a source to keep it in place when the map updates.',
   ],
   [
     'Annual filings supply facts and passages for citation.',
@@ -394,7 +394,7 @@ const projects = work.map(([name, repo, desc, ...more], i) => {
     tint,
     links,
     url: slug + '.html',
-    img: i < 6 ? 'demo' + imgs[i] + '.jpg' : slug + '.svg',
+    img: slug === 'meridian' ? 'meridian-map.png' : i < 6 ? 'demo' + imgs[i] + '.jpg' : slug + '.svg',
   };
 });
 const template = fs
@@ -681,7 +681,7 @@ projects.forEach((p, i) => {
       p.img +
       '" alt="' +
       p.name +
-      (i < 6 ? ' website' : ' workflow diagram') +
+      (p.slug === 'meridian' ? ' spatial map with four research notes' : i < 6 ? ' website' : ' workflow diagram') +
       '"></button><a class="circle" href="' +
       url +
       '" target="_blank" rel="noopener">' +
@@ -714,7 +714,9 @@ projects.forEach((p, i) => {
       '</div><p class="note" aria-live="polite">' +
       notes[i][0] +
       '</p>' +
-      (i < 6
+      (p.slug === 'meridian'
+        ? '<button class="enlarge" aria-label="Enlarge passage inspector"><img src="meridian-detail.png" alt="Meridian shows the Network partitions passage beside ranked search results."></button>'
+        : i < 6
         ? '<button class="enlarge" aria-label="Enlarge workflow"><img src="' +
           p.slug +
           '.svg" alt="' +
