@@ -56,7 +56,7 @@
   display: grid;
   place-items: center;
 }
-.actions .resume:first-child {
+.actions .resume:first-of-type {
   background: var(--ink);
   color: white;
 }

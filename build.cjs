@@ -327,7 +327,7 @@ const notes = [
 ];
 const projects = work.map(([name, repo, desc, ...more], i) => {
   const [slug, focus, group, stack, flow, problem, build] = specs[i];
-  const links = repo ? [['GitHub', base + repo]] : [['Résumé', 'Rahul-Dadwal-Resume.pdf']];
+  const links = repo ? [['GitHub', base + repo]] : [];
   for (let j = 0; j < more.length; j += 2) links.push(more.slice(j, j + 2));
   if (i === 0)
     links.push(
@@ -420,7 +420,9 @@ const experience = `<section class="career">
 <article><div><h3>Cisco Networking Academy</h3><p>Cisco AICTE Virtual Internship in Artificial Intelligence</p></div><small>Jun – Aug 2026</small></article>
 <article><div><h3>Thapar Institute</h3><p>Research Intern · Experiential Learning Centre</p><p class="detail">Gas detection using data from multiple sensors on a drone.</p></div><small>Jun – Jul 2026</small></article>
 </section>`;
-const resume = '<a class="resume" href="Rahul-Dadwal-Resume.pdf" download>Download résumé</a>';
+const resumeOnly = (html) => `<template data-resume>${html}</template>`;
+const resumePdf = 'Rahul-Dadwal-Resume.pdf';
+const resume = resumeOnly(`<a class="resume" href="${resumePdf}" download>Download résumé</a>`);
 function portrait(home) {
   const heading = home ? 'h2' : 'h1';
   return `<div class="portrait"><div><p class="eyebrow">About me</p><${heading} class="profile-name">Rahul Dadwal</${heading}>
@@ -663,7 +665,11 @@ page(
 );
 projects.forEach((p, i) => {
   const next = projects[(i + 1) % projects.length];
-  const [label, url] = p.links[1] || p.links[0];
+  // Projects without a public link use the résumé only in the recruiter view.
+  const links = p.links.length ? p.links : [['Résumé', resumePdf]];
+  const [label, url] = links[1] || links[0];
+  const action = `<a class="circle" href="${url}" target="_blank" rel="noopener">${label}</a>`;
+  const resources = `<div class="links">${links.map((l) => link(...l)).join('')}</div>`;
   page(
     p.url,
     p.name,
@@ -682,19 +688,17 @@ projects.forEach((p, i) => {
       '" alt="' +
       p.name +
       (p.slug === 'meridian' ? ' spatial map with four research notes' : i < 6 ? ' website' : ' workflow diagram') +
-      '"></button><a class="circle" href="' +
-      url +
-      '" target="_blank" rel="noopener">' +
-      label +
-      '</a></div><div class="inner"><h2>' +
+      '"></button>' +
+      (p.links.length ? action : resumeOnly(action)) +
+      '</div><div class="inner"><h2>' +
       p.desc +
       '</h2><div class="bio"><p>' +
       p.problem +
       '</p><p>' +
       p.build +
-      '</p></div><div class="links">' +
-      p.links.map((l) => link(...l)).join('') +
-      '</div><div class="steps" style="--tint:' +
+      '</p></div>' +
+      (p.links.length ? resources : resumeOnly(resources)) +
+      '<div class="steps" style="--tint:' +
       p.tint +
       '">' +
       p.stages

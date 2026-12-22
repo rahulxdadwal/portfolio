@@ -1,5 +1,18 @@
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
+
+// Keep the choice in the URL so a regular visit always starts without résumé links.
+if (new URLSearchParams(location.search).get('resume') === '1') {
+  for (const template of all('template[data-resume]')) template.replaceWith(template.content);
+  for (const link of document.links) {
+    if (link.getAttribute('href').startsWith('#')) continue;
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || !url.pathname.endsWith('.html')) continue;
+    url.searchParams.set('resume', '1');
+    link.href = url.href;
+  }
+}
+
 const reduced = matchMedia('(prefers-reduced-motion:reduce)'),
   fine = matchMedia('(hover:hover) and (pointer:fine)');
 const menu = $('#menu'),

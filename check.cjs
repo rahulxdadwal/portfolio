@@ -9,6 +9,10 @@ const external = new Set();
 assert(pages.includes('index.html'));
 for (const file of pages) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
+  const regularView = html.replace(/<template data-resume>[\s\S]*?<\/template>/g, '');
+  assert(!regularView.includes('Rahul-Dadwal-Resume.pdf'), file + ' exposes a résumé link by default');
+  const menu = html.match(/<dialog id="menu">([\s\S]*?)<\/dialog>/)?.[1];
+  assert(menu?.includes('Rahul-Dadwal-Resume.pdf'), file + ' is missing the optional résumé menu link');
   const title = html.match(/<title>(.*?)<\/title>/)?.[1];
   assert(title && !titles.has(title), file + ' needs a unique title');
   titles.add(title);
